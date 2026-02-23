@@ -1,0 +1,54 @@
+[package]
+name = "ruggine-server"
+version = "0.1.0"
+edition = "2021"
+description = "Ruggine Chat Server - Backend Rust con WebSocket"
+
+[[bin]]
+name = "ruggine-server"
+path = "src/main.rs"
+
+[dependencies]
+# Core async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Web framework e WebSocket
+axum = "0.7"
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors"] }
+futures-util = "0.3"
+tokio-tungstenite = "0.21"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Database
+rusqlite = { version = "0.30", features = ["bundled", "chrono"] }
+
+# Static globals - MANTENUTO temporaneamente per semplicità
+lazy_static = "1.4"  # NOTA: Si potrebbe rimuovere con architettura diversa
+
+# Utilities
+chrono = { version = "0.4", features = ["serde"] }
+
+
+# Logging per cpu_logger
+sysinfo = "0.30"
+tracing = "0.1"
+# tracing-subscriber.workspace = true  # RIMOSSO
+
+# Token generation semplificato - RIMOSSO crypto complesso
+# sha2 = "0.10"  # RIMOSSO: usiamo token timestamp semplici
+# hex = "0.4"    # RIMOSSO
+
+# Sicurezza: password hashing + JWT
+argon2 = "0.5"
+rand_core = "0.6"
+jsonwebtoken = "9"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

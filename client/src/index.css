@@ -1,0 +1,448 @@
+/* ===== CSS RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ===== COLOR PALETTE ===== */
+:root {
+  /* Core Colors */
+  --white: #ffffff;
+  --warm-beige: #ead4ba;
+  --sand: #e3b68a;
+  --rust: #c6651c;
+  --slate-blue: #79a9bb;
+  --steel-blue: #4b8190;
+  --dark-teal: #3f6f82;
+  --charcoal: #353238;
+
+  /* Semantic Colors */
+  --primary: var(--dark-teal);
+  --accent: var(--dark-teal);
+  --surface: var(--sand);
+  --danger: var(--rust);
+  
+  /* Bootstrap Override */
+  --bs-primary: var(--dark-teal);
+  --bs-primary-rgb: 63, 111, 130;
+}
+
+/* ===== LAYOUT ===== */
+html, body, #root, .app {
+  height: 100%;
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.min-h-0 {
+  min-height: 0;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* ===== ANIMATIONS ===== */
+.message-bubble {
+  animation: fadeIn 0.3s ease-in;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== BACKGROUNDS ===== */
+.bg-app {
+  background-color: var(--primary) !important;
+}
+
+.bg-chat {
+  background-color: var(--surface) !important;
+}
+
+.bg-sidebar {
+  background-color: #faf9f8 !important;
+}
+
+.bg-info-light {
+  background-color: rgba(227, 182, 138, 0.12) !important;
+  color: var(--charcoal) !important;
+}
+
+.bg-info-light .text-info,
+.bg-info-light i,
+.bg-info-light strong {
+  color: var(--accent) !important;
+}
+
+.bg-welcome {
+  background-color: rgba(190, 90, 56, 0.5) !important;
+}
+
+/* ===== AUTH PAGE ===== */
+.auth-background {
+  background-color: var(--sand) !important;
+}
+
+/* ===== LAYOUT COMPONENTS ===== */
+.navbar-custom {
+  min-height: 80px;
+  padding: 20px 0;
+  flex-shrink: 0;
+}
+
+.footer-custom {
+  flex-shrink: 0;
+  background-color: var(--charcoal) !important;
+  color: #ffffff !important;
+}
+
+.sidebar {
+  width: 400px;
+  min-height: 100%;
+}
+
+.sidebar-header {
+  height: 88px;
+  padding: 0 24px;
+}
+
+.sidebar-content {
+  flex: 1 1 auto;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 transparent;
+}
+
+.chat-area {
+  flex: 1 1 auto;
+  background-color: var(--surface) !important;
+}
+
+.chat-header {
+  height: 88px;
+  padding: 0 24px;
+}
+
+.messages-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.messages-scroll {
+  flex: 1 1 auto;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 transparent;
+}
+
+/* ===== MESSAGE INPUT ===== */
+.message-input-container {
+  padding: 20px;
+  background-color: transparent;
+  flex-shrink: 0;
+}
+
+.message-input-group {
+  border-radius: 25px;
+}
+
+.message-input {
+  border-radius: 25px 0 0 25px !important;
+  background-color: #f8f9fa !important;
+  padding: 12px 20px !important;
+  font-size: 1rem !important;
+}
+
+.message-send-btn {
+  border-radius: 0 25px 25px 0 !important;
+  padding: 0 25px !important;
+  border: none !important;
+}
+
+/* ===== MESSAGE BUBBLES ===== */
+.message-card {
+  max-width: 70%;
+  min-width: 30%;
+  border-radius: 20px;
+  color: var(--charcoal) !important;
+}
+
+.message-card-own {
+  background-color: var(--primary) !important;
+  color: #ffffff !important;
+}
+
+.message-card-other {
+  background-color: #ffffff !important;
+  color: var(--charcoal) !important;
+}
+
+.message-card .card-body .fw-normal {
+  color: inherit !important;
+}
+
+/* ===== FORM INPUTS ===== */
+.input-group-custom {
+  border-radius: 0.5rem;
+}
+
+.input-group-text-custom {
+  background-color: #f8f9fa;
+  border-right: none;
+}
+
+.form-control-custom {
+  border-left: none;
+  padding-left: 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+/* ===== ICONS ===== */
+.icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--steel-blue);
+  color: #ffffff !important;
+}
+
+.icon-circle i {
+  color: inherit !important;
+}
+
+.list-group .icon-circle {
+  background-color: var(--dark-teal);
+  color: #ffffff !important;
+  box-shadow: none;
+  border: 2px solid rgba(255,255,255,0.12);
+}
+
+.list-group-item.active .icon-circle {
+  background-color: #ffffff !important;
+  color: var(--dark-teal) !important;
+}
+
+/* ===== CARDS ===== */
+.rounded-card {
+  border-radius: 20px;
+}
+
+.notification-card {
+  border: 1px solid rgba(198,101,28,0.18) !important;
+  border-radius: 0.75rem !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 6px 18px rgba(22, 28, 33, 0.04);
+  transition: box-shadow .12s ease;
+  overflow: hidden;
+}
+
+.notification-card:hover {
+  box-shadow: 0 8px 22px rgba(22, 28, 33, 0.06);
+}
+
+.notification-card .card-body {
+  padding: 1.25rem 1.35rem !important;
+}
+
+.notification-card .card-title {
+  margin-bottom: 0.35rem;
+}
+
+.notification-card small.text-muted {
+  color: #6b7280;
+}
+
+.notification-card .btn-accept {
+  padding-left: 1.1rem !important;
+  padding-right: 1.1rem !important;
+  border-radius: 999px !important;
+}
+
+.notification-card .btn-outline-secondary {
+  border-radius: 999px !important;
+}
+
+/* Pending invites list: limit height and enable scrolling when many invites */
+.pending-invites-list {
+  max-height: calc(70vh - 120px); /* leave space for modal header/footer */
+  overflow-y: auto;
+  padding-right: 0.5rem; /* avoid content under scrollbar */
+}
+
+/* Reuse existing thin scrollbar styling for pending list */
+.pending-invites-list::-webkit-scrollbar {
+  width: 8px;
+}
+.pending-invites-list::-webkit-scrollbar-thumb {
+  background: rgba(99,115,129,0.25);
+  border-radius: 8px;
+}
+.pending-invites-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(99,115,129,0.4);
+}
+
+/* ===== MODALS ===== */
+.modal-backdrop-custom {
+  background-color: rgba(0,0,0,0.5);
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  background-color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:focus,
+.btn-primary:hover {
+  color: #ffffff !important;
+}
+
+.btn-outline-primary {
+  color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+.btn-outline-primary:focus {
+  color: var(--accent) !important;
+}
+
+.btn-accept {
+  background-color: var(--dark-teal) !important;
+  border-color: var(--dark-teal) !important;
+  color: #ffffff !important;
+  padding-left: 1.25rem !important;
+  padding-right: 1.25rem !important;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(63,111,130,0.12);
+}
+
+.btn-accept:hover,
+.btn-accept:focus {
+  background-color: var(--steel-blue) !important;
+  border-color: var(--steel-blue) !important;
+  color: #ffffff !important;
+}
+
+.btn-accept .bi {
+  color: inherit !important;
+}
+
+.btn-success {
+  background-color: var(--sand) !important;
+  border-color: var(--sand) !important;
+}
+
+.btn-secondary {
+  background-color: var(--charcoal) !important;
+  border-color: var(--charcoal) !important;
+}
+
+.btn-danger {
+  background-color: var(--danger) !important;
+  border-color: var(--danger) !important;
+}
+
+/* ===== STATUS INDICATORS ===== */
+.status-pill.bg-success {
+  background-color: #28a745 !important;
+  border-color: #28a745 !important;
+  color: #ffffff !important;
+}
+
+.status-pill.bg-danger {
+  background-color: #dc3545 !important;
+  border-color: #dc3545 !important;
+  color: #ffffff !important;
+}
+
+/* ===== NOTIFICATION BADGES ===== */
+.badge.bg-danger {
+  background-color: #dc3545 !important;
+  color: #ffffff !important;
+}
+
+/* ===== TEXT COLORS ===== */
+.text-primary {
+  color: var(--bs-primary) !important;
+}
+
+.text-success {
+  color: var(--sand) !important;
+}
+
+.text-secondary {
+  color: var(--charcoal) !important;
+}
+
+.text-danger {
+  color: var(--danger) !important;
+}
+
+/* ===== BACKGROUND COLORS ===== */
+.bg-primary {
+  background-color: var(--bs-primary) !important;
+}
+
+.bg-success {
+  background-color: var(--sand) !important;
+}
+
+.bg-secondary {
+  background-color: var(--charcoal) !important;
+}
+
+.bg-danger {
+  background-color: var(--danger) !important;
+}
+
+/* ===== BORDER COLORS ===== */
+.border-primary {
+  border-color: var(--bs-primary) !important;
+}
